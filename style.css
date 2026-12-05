@@ -1,0 +1,71 @@
+:root {
+  --cor: 255, 120, 20; /* atualizada pelo script.js conforme a cor do coração */
+  --fundo: #05070a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--fundo);
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+#glow {
+  position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(var(--cor), .30), transparent 58%);
+}
+#heart { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+#texto {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 0 28px calc(env(safe-area-inset-bottom, 0px) + 7vh);
+  text-align: center;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+#texto.on { opacity: 1; transform: none; }
+h1 {
+  font-size: clamp(1.7rem, 7vw, 2.8rem); font-weight: 600;
+  text-shadow: 0 0 22px rgb(var(--cor));
+}
+#texto p {
+  margin: .9rem auto 0; max-width: 32ch;
+  font-size: clamp(1rem, 3.9vw, 1.2rem); line-height: 1.65; color: #e9e9f0;
+}
+#resto { opacity: 0; }
+small { display: block; margin-top: 1.1rem; color: #b9bcc8; font-size: .9rem; }
+
+#intro {
+  position: fixed; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
+  background: var(--fundo);
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  transition: opacity .45s ease, visibility .45s;
+}
+#intro.fora { opacity: 0; visibility: hidden; pointer-events: none; }
+#abrir {
+  font: inherit; font-size: 1.05rem; font-weight: 600; color: #fff; cursor: pointer;
+  padding: .85rem 2.6rem; border-radius: 999px;
+  background: rgba(255, 90, 170, .12); border: 1.5px solid #ff5aaa;
+  box-shadow: 0 0 22px rgba(255, 90, 170, .55), inset 0 0 14px rgba(255, 90, 170, .25);
+  animation: pulso 1.8s ease-in-out infinite;
+}
+#abrir:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@keyframes pulso { 50% { transform: scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #abrir { animation: none; }
+  #texto, #intro { transition-duration: .01s; }
+}
+
+#som {
+  position: fixed; z-index: 6;
+  top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px;
+  width: 44px; height: 44px; border-radius: 50%;
+  font-size: 1.15rem; line-height: 1; color: #fff; cursor: pointer;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .35);
+}
+#som[hidden] { display: none; }
+#som:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

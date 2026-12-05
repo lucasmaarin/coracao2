@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: surpresa-coracao-neon
+    runtime: static
+    buildCommand: echo "site estático, sem build"
+    staticPublishPath: ./public
