@@ -66,7 +66,7 @@ function traco(fim, largura, estilo, alfa) {
 }
 
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+  const dt = last ? Math.max(0, Math.min(0.05, (now - last) / 1000)) : 0; last = now; T += dt;
   const k = dt * 60;
 
   // cor atual (transição suave entre as cores da paleta)
@@ -165,7 +165,7 @@ function tocar() {
       audio.volume = Math.min(CONFIG.volume, audio.volume + 0.02);
       if (audio.volume >= CONFIG.volume) clearInterval(f);
     }, 100);
-  }).catch(() => {}); // sem o arquivo, segue sem som
+  }).catch(() => { }); // sem o arquivo, segue sem som
 }
 som.addEventListener("click", () => {
   audio.muted = !audio.muted;
@@ -180,8 +180,8 @@ addEventListener("load", () => {
 
 $("abrir").addEventListener("click", () => {
   $("intro").classList.add("fora");
-  tocar();
-  if (reduzir) revelar();
-  last = performance.now();
+  last = 0;
   requestAnimationFrame(frame);
+  if (reduzir) revelar();
+  try { tocar(); } catch (e) { } // se a música falhar, o coração continua
 });
